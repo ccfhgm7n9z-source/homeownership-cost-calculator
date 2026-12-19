@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Homeownership Cost & Rent vs Buy Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#101827;color:white;padding:24px 16px}header div,main{max-width:1100px;margin:auto}h1{font-size:25px;margin:0 0 7px}header p{margin:0;color:#cbd5e1}.wrap{max-width:1100px;margin:auto}main{padding:16px 12px 42px}.notice{background:#fff8e8;border:1px solid #f0dfb5;border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:#6c541d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.card{background:white;border:1px solid #e1e6ef;border-radius:13px;padding:15px;min-width:0}.card h2{font-size:17px;margin:0 0 4px}.sub,.muted{font-size:12px;color:#68758b}.sub{margin:0 0 12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:#68758b;margin-bottom:4px}.field input,.field select{width:100%;min-width:0;padding:9px;border:1px solid #cbd4e2;border-radius:8px;font:inherit;background:white;color:#172033}.field small{font-size:10px;color:#8a95a7}.wide{grid-column:1/-1}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:15px 0}button{border:0;border-radius:9px;padding:11px 16px;background:#2457d6;color:white;font-weight:650;font-size:14px}.secondary{background:#e7edf8;color:#263b60}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.kpi{background:white;border:1px solid #e1e6ef;border-radius:11px;padding:12px}.kpi span{display:block;font-size:11px;color:#68758b}.kpi strong{display:block;font-size:19px;margin-top:5px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 5px;border-bottom:1px solid #e8ebf1}td:last-child{text-align:right;font-weight:600}.bar{height:11px;background:#edf0f6;border-radius:20px;margin:5px 0 12px;overflow:hidden}.bar div{height:100%;background:#2457d6}.foot{font-size:11px;color:#68758b;margin-top:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}@media(max-width:390px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}.kpi strong{font-size:16px}}
+</style></head><body>
+<header><div><h1>Homeownership Cost & Rent vs Buy Planner</h1><p>Model the real cost of buying a home, compare it with renting, and measure the opportunity cost of the cash you tie up.</p></div></header>
+<main><div class="notice"><b>Planning estimate, not a quote.</b> All inputs are editable. Confirm sale-deed charges, GST, loan eligibility and lender fees for the specific transaction.</div>
+<div class="grid">
+<section class="card"><h2>1. Property & purchase costs</h2><p class="sub">Resale and developer-direct expense templates.</p><div class="fields">
+<div class="field"><label>Purchase route</label><select id="route"><option>Resale</option><option>Developer direct</option></select></div>
+<div class="field"><label>Property price (₹)</label><input id="price" type="number" value="7000000"></div>
+<div class="field"><label>Guidance value (₹; optional)</label><input id="guidance" type="number" value="0"></div>
+<div class="field"><label>Sale-deed levy (%)</label><input id="duty" type="number" step=".01" value="7.6"></div>
+<div class="field"><label>Brokerage (%)</label><input id="broker" type="number" step=".05" value=".75"></div>
+<div class="field"><label>Khata / utility transfer (₹)</label><input id="transfer" type="number" value="60000"></div>
+<div class="field"><label>Agreement / franking (₹)</label><input id="franking" type="number" value="500"></div>
+<div class="field"><label>Legal + valuation (₹)</label><input id="legal" type="number" value="15000"></div>
+<div class="field"><label>Interiors / furnishing (₹)</label><input id="interior" type="number" value="1100000"></div>
+<div class="field"><label>Other setup / misc (₹)</label><input id="misc" type="number" value="200000"></div>
+<div class="field"><label>GST on property (%)</label><input id="gst" type="number" step=".1" value="0"><small>Only if applicable, e.g. qualifying under-construction purchase.</small></div>
+<div class="field"><label>Builder / possession charges (₹)</label><input id="builderfees" type="number" value="0"></div>
+</div></section>
+<section class="card"><h2>2. Home loan & financing</h2><p class="sub">Property loan and interior top-up are modelled separately.</p><div class="fields">
+<div class="field"><label>Lender category</label><select id="lender"><option value="private">Private bank / NBFC</option><option value="psu">PSU bank</option><option value="custom">Custom</option></select></div>
+<div class="field"><label>Property funding (%)</label><input id="ltv" type="number" value="90"></div>
+<div class="field"><label>Home loan rate (%)</label><input id="rate" type="number" value="8.5" step=".05"></div>
+<div class="field"><label>Home loan tenure (years)</label><input id="tenure" type="number" value="20"></div>
+<div class="field"><label>Interior top-up funding (%)</label><input id="topupPct" type="number" value="0"></div>
+<div class="field"><label>Top-up rate premium (%)</label><input id="premium" type="number" value=".9" step=".1"></div>
+<div class="field"><label>Top-up tenure (years)</label><input id="topupTenure" type="number" value="10"></div>
+<div class="field"><label>MODT / mortgage rate (%)</label><input id="modt" type="number" value=".5" step=".01"></div>
+<div class="field"><label>Bank processing (₹)</label><input id="processing" type="number" value="12000"></div>
+<div class="field"><label>Loan insurance (₹; optional)</label><input id="insurance" type="number" value="0"></div>
+<div class="field"><label>Other loan charges (₹)</label><input id="loanother" type="number" value="5000"></div>
+</div><p class="muted">Typical editable starting assumptions: private/NBFC up to 90% funding and 0.5% MODT; PSU up to 80% and 0.6% MODT. Actual sanction and instrument charges vary.</p><label class="muted"><input id="autoLender" type="checkbox" checked> Auto-set funding and MODT when lender changes</label></section>
+<section class="card"><h2>3. Ongoing ownership costs</h2><p class="sub">Maintenance uses area × rate; tax and annual costs can be edited.</p><div class="fields">
+<div class="field"><label>Apartment type</label><select id="bhk"><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="custom">Custom</option></select></div>
+<div class="field"><label>Area (sq. ft.)</label><input id="area" type="number" value="1000"></div>
+<div class="field"><label>Maintenance (₹ / sq. ft. / month)</label><input id="maintRate" type="number" step=".1" value="4.5"></div>
+<div class="field"><label>Maintenance escalation (%)</label><input id="maintEsc" type="number" value="5"></div>
+<div class="field"><label>Property tax per year (₹)</label><input id="tax" type="number" value="5300"></div>
+<div class="field"><label>Property-tax escalation (%)</label><input id="taxEsc" type="number" value="5"></div>
+<div class="field"><label>Home insurance per year (₹)</label><input id="homeIns" type="number" value="3000"></div>
+<div class="field"><label>Repairs reserve per year (₹)</label><input id="repairs" type="number" value="10000"></div>
+<div class="field"><label>Other annual ownership costs (₹)</label><input id="ownOther" type="number" value="0"></div>
+</div></section>
+<section class="card"><h2>4. Renting & shifting</h2><p class="sub">Enter expected shift years, separated by commas (e.g. 4, 7).</p><div class="fields">
+<div class="field"><label>Initial monthly rent (₹)</label><input id="rent" type="number" value="25000"></div>
+<div class="field"><label>Annual rent escalation (%)</label><input id="rentEsc" type="number" value="10"></div>
+<div class="field"><label>Security deposit (months)</label><input id="depositMonths" type="number" value="3"></div>
+<div class="field"><label>Brokerage per shift (months)</label><input id="rentBroker" type="number" value="1"></div>
+<div class="field"><label>Expected shifts (count)</label><input id="shifts" type="number" value="2"></div>
+<div class="field"><label>Shift years</label><input id="shiftYears" type="text" value="4, 7"></div>
+<div class="field"><label>Packers & movers per shift (₹)</label><input id="moving" type="number" value="15000"></div>
+<div class="field"><label>Agreement / setup per shift (₹)</label><input id="rentSetup" type="number" value="5000"></div>
+<div class="field"><label>Deposit deduction (%)</label><input id="depositLoss" type="number" value="0"></div>
+<div class="field"><label>Deposit refund at end (%)</label><input id="depositRefund" type="number" value="100"></div>
+</div></section>
+<section class="card"><h2>5. Investment & comparison horizon</h2><p class="sub">Unused upfront cash and monthly cost savings are invested.</p><div class="fields">
+<div class="field"><label>Alternative investment return (%)</label><input id="return" type="number" value="10" step=".25"></div>
+<div class="field"><label>Comparison period (years)</label><input id="years" type="number" value="10"></div>
+<div class="field"><label>Property appreciation (%)</label><input id="appreciation" type="number" value="5" step=".25"></div>
+<div class="field"><label>Property sale cost at end (%)</label><input id="saleCost" type="number" value="2"></div>
+<div class="field"><label>Investment gains haircut (%)</label><input id="investTax" type="number" value="0"><small>Optional simplified tax / friction allowance.</small></div>
+</div></section></div>
+<div class="actions"><button onclick="calculate()">Calculate comparison</button><button class="secondary" onclick="location.reload()">Reset assumptions</button><span class="muted">Inputs remain in this browser; nothing is uploaded.</span></div><div id="results"></div>
+<p class="foot">Illustrative monthly cash-flow model. EMI uses standard reducing-balance amortisation. It does not model tax deductions, capital-gains tax, floating-rate resets, prepayments, vacancy, exact deposit refund timing or lender-specific rules. Property tax and transaction charges must be verified for the property.</p></main>
+<script>
+const $=id=>document.getElementById(id),V=id=>Math.max(0,Number($(id).value)||0),P=id=>V(id)/100;
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n||0),L=n=>'₹'+(n/1e5).toFixed(2)+' lakh';
+function emi(p,rate,n){if(!p||!n)return 0;let r=rate/1200;return r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n}
+function bal(p,rate,n,paid){if(!p)return 0;let r=rate/1200,e=emi(p,rate,n),b=p;for(let i=0;i<Math.min(n,paid);i++)b=b*(1+r)-e;return Math.max(0,b)}
+$('route').onchange=()=>{if($('route').value==='Developer direct')$('broker').value=0;else if(V('broker')===0)$('broker').value=.75};
+$('lender').onchange=()=>{if($('autoLender').checked){let psu=$('lender').value==='psu';$('ltv').value=psu?80:90;$('modt').value=psu?.6:.5}};
+$('bhk').onchange=()=>{if($('bhk').value==='2')$('area').value=1000;if($('bhk').value==='3')$('area').value=1500};
+function calculate(){
+let y=Math.max(1,Math.min(40,Math.round(V('years')||10))),n=y*12,price=V('price'),base=Math.max(price,V('guidance')),duty=base*P('duty'),broker=price*P('broker'),main=price*Math.min(100,V('ltv'))/100,top=V('interior')*Math.min(100,V('topupPct'))/100,rate=V('rate'),tr=rate+V('premium'),e1=emi(main,rate,V('tenure')*12),e2=emi(top,tr,V('topupTenure')*12),modt=(main+top)*P('modt');
+let initial=price-main+duty+broker+V('transfer')+V('franking')+V('legal')+V('interior')-top+V('misc')+price*P('gst')+V('builderfees')+modt+V('processing')+V('insurance')+V('loanother');
+let rent=V('rent'),dep=rent*V('depositMonths'),rentInit=dep+rent*V('rentBroker')+V('rentSetup'),initialGap=initial-rentInit,r=P('return'),mr=Math.pow(1+r,1/12)-1,ownPort=Math.max(0,-initialGap),rentPort=Math.max(0,initialGap),rentPaid=0,ownOut=initial,maintPaid=0,taxPaid=0,interest=0;
+let shiftYears=new Set(($('shiftYears').value||'').split(',').map(s=>Math.round(Number(s.trim()))).filter(z=>z>0&&z<y)),shifts=0,deposit=dep;
+for(let m=1;m<=n;m++){let yr=Math.floor((m-1)/12)+1;if(m>1&&(m-1)%12===0)rent*=1+P('rentEsc');
+let shiftCost=0;if(m>1&&(m-1)%12===0&&shiftYears.has(yr)){shifts++;let nd=rent*V('depositMonths');shiftCost=rent*V('rentBroker')+V('moving')+V('rentSetup')+(nd-deposit);deposit=nd;}
+let maint=V('area')*V('maintRate')*Math.pow(1+P('maintEsc'),yr-1),tax=V('tax')/12*Math.pow(1+P('taxEsc'),yr-1),annual=(V('homeIns')+V('repairs')+V('ownOther'))/12,ownLoan=(m<=V('tenure')*12?e1:0)+(m<=V('topupTenure')*12?e2:0),ownCost=ownLoan+maint+tax+annual;
+ownOut+=ownCost;rentPaid+=rent;maintPaid+=maint;taxPaid+=tax;if(m<=V('tenure')*12)interest+=bal(main,rate,V('tenure')*12,m-1)*rate/1200;
+let renterMonthly=rent+shiftCost;if(renterMonthly>ownCost)ownPort=(ownPort+renterMonthly-ownCost)*(1+mr);else rentPort=(rentPort+ownCost-renterMonthly)*(1+mr);
+}
+let b1=bal(main,rate,V('tenure')*12,n),b2=bal(top,tr,V('topupTenure')*12,n),future=price*Math.pow(1+P('appreciation'),y),equity=Math.max(0,future*(1-P('saleCost'))-b1-b2),hair=P('investTax'),ownerNet=equity+ownPort*(1-hair),rentNet=rentPort*(1-hair)+deposit*(1-P('depositLoss'))*P('depositRefund'),diff=ownerNet-rentNet,w=diff>=0?'Buying':'Renting';
+let html=`<div class="kpis"><div class="kpi"><span>Buying · net wealth</span><strong>${L(ownerNet)}</strong></div><div class="kpi"><span>Renting · net wealth</span><strong>${L(rentNet)}</strong></div><div class="kpi"><span>${w} leads by</span><strong>${L(Math.abs(diff))}</strong></div><div class="kpi"><span>Buy-side initial cash</span><strong>${L(initial)}</strong></div></div>`;
+html+=`<section class="card" style="margin-top:13px"><h2>${w} is ahead under these assumptions</h2><p>Estimated difference in net wealth after ${y} years: <b>${L(Math.abs(diff))}</b>.</p><p class="muted">Buyer wealth = property sale value less selling costs and outstanding loans, plus invested monthly savings. Renter wealth = invested upfront and monthly savings, plus refundable deposit.</p><div class="muted">Buying net wealth</div><div class="bar"><div style="width:${100*ownerNet/Math.max(ownerNet,rentNet,1)}%"></div></div><div class="muted">Renting net wealth</div><div class="bar"><div style="width:${100*rentNet/Math.max(ownerNet,rentNet,1)}%;background:#16805b"></div></div></section>`;
+html+=`<section class="card" style="margin-top:13px"><h2>Purchase & loan breakdown</h2><table>${[['Value used for sale-deed levy',base],['Sale-deed levy estimate',duty],['Brokerage',broker],['Main home loan',main],['Interior top-up loan',top],['Main loan EMI / month',e1],['Top-up EMI / month',e2],['MODT estimate',modt],['Initial buyer cash requirement',initial],['Outstanding loans at end',b1+b2],['Estimated property value at end',future],['Home equity after sale cost and loans',equity]].map(a=>`<tr><td>${a[0]}</td><td>${money(a[1])}</td></tr>`).join('')}</table></section>`;
+html+=`<section class="card" style="margin-top:13px"><h2>Renting breakdown</h2><table>${[['Initial security deposit',dep],['Initial rental setup / brokerage',rentInit-dep],['Shifts modelled',shifts],['Total rent paid',rentPaid],['Final monthly rent',rent],['Refundable deposit at end (net)',deposit*(1-P('depositLoss'))*P('depositRefund')],['Renter investment portfolio',rentPort*(1-hair)],['Buyer investment portfolio',ownPort*(1-hair)]].map(a=>`<tr><td>${a[0]}</td><td>${typeof a[1]==='number'&&a[0]!=='Shifts modelled'?money(a[1]):a[1]}</td></tr>`).join('')}</table></section>`;
+html+=`<section class="card" style="margin-top:13px"><h2>Cash outflow summary</h2><table>${[['Total buyer cash outflow (initial + monthly)',ownOut],['Total rent paid',rentPaid],['Loan interest paid (approx.)',interest],['Maintenance paid (approx.)',maintPaid],['Property tax paid (approx.)',taxPaid]].map(a=>`<tr><td>${a[0]}</td><td>${money(a[1])}</td></tr>`).join('')}</table></section>`;
+$('results').innerHTML=html;
+}
+calculate();
+</script></body></html>
